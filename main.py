@@ -32,7 +32,11 @@ def main():
     if written != data:
         print("verification failed: written bytes differ", file=sys.stderr)
         return 1
-    print(f"wrote {path} ({len(data)} bytes)")
+    text = written.decode("utf-8")
+    if text != text.strip() or len(text) != len(LINE):
+        print("verification failed: text mismatch", file=sys.stderr)
+        return 1
+    print(f"wrote {path} ({len(data)} bytes, {len(text)} chars)")
     return 0
 
 
